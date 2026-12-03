@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afet Çantası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎒 Afet Çantası</h1>
+    <p>Evde kaç kişi, kaç hayvan var? Kaç gün yetsin? Çantaya neyin ne kadar gireceğini hesaplayayım, elindekileri ve son kullanma tarihlerini takip edeyim, aile buluşma kartını hazırlayayım.</p>
+    <p class="uyari-kucuk">Bu liste genel hazırlık önerilerine dayanır; resmî kılavuzların yerine geçmez. Bölgendeki afet kurumunun önerilerine de bak. Acil durumda Türkiye'de tek numara: <b>112</b>.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart">
+        <h2>Hane</h2>
+        <div class="izgara uc">
+          <label>Yetişkin <input id="yetiskin" inputmode="numeric"></label>
+          <label>Çocuk <input id="cocuk" inputmode="numeric"></label>
+          <label>Bebek <input id="bebek" inputmode="numeric"></label>
+          <label>Kedi <input id="kedi" inputmode="numeric"></label>
+          <label>Köpek <input id="kopek" inputmode="numeric"></label>
+          <label>Kaç gün yetsin? <input id="gun" inputmode="numeric"></label>
+        </div>
+        <p class="not">En az 3 gün önerilir; yardımın ulaşması uzun sürebilecek yerlerde daha fazlası.</p>
+      </div>
+
+      <div class="kart">
+        <h2>Aile buluşma planı</h2>
+        <label>1. buluşma yeri (evin hemen yakını) <input id="bulusma1" maxlength="80"></label>
+        <label>2. buluşma yeri (mahalle dışında) <input id="bulusma2" maxlength="80"></label>
+        <div class="izgara iki">
+          <label>Şehir dışındaki irtibat kişisi <input id="sehirDisi" maxlength="40"></label>
+          <label>Telefonu <input id="sehirDisiTel" maxlength="24" inputmode="tel"></label>
+        </div>
+        <label>Notlar <textarea id="notlar" rows="3" maxlength="300"></textarea></label>
+        <p class="not">Afetten sonra şehir içi hatlar dolabilir; herkesin haber vereceği şehir dışındaki tek bir kişi işleri kolaylaştırır. Bu bilgiler sadece bu tarayıcıda duruyor.</p>
+        <div class="bulusma-onizleme" id="kartOnizleme"></div>
+        <div class="dugmeler"><button type="button" id="kartYazdir">🖨 Buluşma kartını yazdır</button></div>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart ozet" id="ozet"></div>
+      <div class="kart" id="listeKart">
+        <h2>Çanta listesi</h2>
+        <div id="liste"></div>
+        <div class="dugmeler">
+          <button type="button" id="listeYazdir" class="ikinci">🖨 Listeyi yazdır</button>
+          <button type="button" id="ornek" class="ikinci">Örnek koy</button>
+          <button type="button" id="sifirla" class="ikinci">İşaretleri temizle</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
